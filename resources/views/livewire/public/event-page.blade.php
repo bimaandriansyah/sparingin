@@ -110,16 +110,16 @@
         <a href="{{ route('event.players', $event) }}" wire:navigate class="card pressable flex items-center gap-3 p-4">
             <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-zinc-100"><flux:icon.list-bullet variant="mini" /></span>
             <div class="min-w-0 flex-1">
-                <h2 class="font-semibold">Lihat daftar pemain</h2>
-                <p class="text-xs text-zinc-500">{{ $event->teams->count() }} tim · {{ $event->players_per_team }} pemain per tim</p>
+                <h2 class="font-semibold">Daftar pemain</h2>
+                <p class="text-xs text-zinc-500">{{ $event->teams->count() }} tim · {{ $event->players_per_team }} per tim</p>
             </div>
             @if ($players->isNotEmpty())
-                <div class="flex -space-x-2">
-                    @foreach ($players->take(4) as $pl)
+                <div class="flex shrink-0 -space-x-2">
+                    @foreach ($players->take(2) as $pl)
                         <x-avatar :name="$pl->name" :src="$pl->photoUrl()" size="sm" :tone="$pl->isPaid() ? 'dark' : 'soft'" class="ring-2 ring-white" />
                     @endforeach
-                    @if ($players->count() > 4)
-                        <span class="flex size-9 items-center justify-center rounded-full bg-zinc-100 text-xs font-bold ring-2 ring-white">+{{ $players->count() - 4 }}</span>
+                    @if ($players->count() > 2)
+                        <span class="flex size-9 items-center justify-center rounded-full bg-zinc-100 text-xs font-bold ring-2 ring-white">+{{ $players->count() - 2 }}</span>
                     @endif
                 </div>
             @endif

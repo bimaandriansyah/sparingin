@@ -437,7 +437,7 @@ class RegistrationFlowTest extends TestCase
     public function test_pages_render(): void
     {
         $this->assertStringContainsString($this->event->ulid, route('event.public', $this->event));
-        $this->get(route('event.public', $this->event))->assertOk()->assertSee(['Gratis–50K', 'Lihat daftar pemain', route('event.join', $this->event)]);
+        $this->get(route('event.public', $this->event))->assertOk()->assertSee(['Gratis–50K', 'Daftar pemain', route('event.join', $this->event)]);
         $this->get(route('event.players', $this->event))->assertOk()->assertSee(['GK', 'CF', 'Tim A']);
         $this->get(route('event.join', $this->event))->assertOk()->assertSee(['Data Diri', 'Pilih Posisi', 'Metode Iuran']);
         $this->get(route('community.public', $this->event->community).'?tgl='.$this->event->starts_at->toDateString())
