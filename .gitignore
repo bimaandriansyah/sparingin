@@ -47,3 +47,4 @@ yarn-error.log
 
 # Local FTP deploy credentials
 /deploy/ftp.env
+/deploy/vps/host.env
