@@ -90,6 +90,23 @@ class Event extends Model
         return $min === $max ? $fmt($min) : $fmt($min).'–'.$fmt($max);
     }
 
+    /** Link preview shown when the event is shared in a chat (see partials/share-meta). */
+    public function shareMeta(): array
+    {
+        $price = $this->priceLabel();
+
+        return [
+            'title' => "{$this->title} ⚽ ".self::SPORTS[$this->sport],
+            'description' => implode(' · ', [
+                $this->starts_at->translatedFormat('l, d M Y'),
+                $this->starts_at->format('H:i').' WIB',
+                $this->location,
+                $price === 'Gratis' ? 'Gratis' : 'Iuran Rp'.$price,
+            ]).'. Pilih posisimu sekarang!',
+            ...($this->poster_path ? ['image' => asset('storage/'.$this->poster_path)] : []),
+        ];
+    }
+
     /** Badge text for listings. */
     public function stateLabel(): string
     {

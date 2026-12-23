@@ -11,7 +11,7 @@ use Livewire\Component;
 
 /** Landing page: upcoming open events from every community (public ones only). */
 #[Layout('layouts::public')]
-#[Title('Cari open play bola')]
+#[Title('Main bola bareng, tinggal gabung')]
 class Home extends Component
 {
     #[Url(as: 'jenis')]

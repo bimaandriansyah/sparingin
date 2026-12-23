@@ -71,6 +71,9 @@ class CommunityPage extends Component
             ])->orderBy('starts_at')->get(),
             'upcoming' => $this->community->events()->public()->where('status', 'open')->where('starts_at', '>', now())
                 ->with('slots', 'community')->orderBy('starts_at')->limit(5)->get(),
-        ])->title($this->community->name);
+        ])->title($this->community->name)->layoutData(['share' => [
+            'title' => "Jadwal main {$this->community->name} ⚽",
+            'description' => "Lihat jadwal main bola bareng {$this->community->name}, pilih posisi, langsung gabung. Tanpa bikin akun!",
+        ]]);
     }
 }

@@ -196,7 +196,7 @@ class EventForm extends Component
                 if ($event->poster_path) {
                     Storage::disk('public')->delete($event->poster_path);
                 }
-                $fields['poster_path'] = PublicImage::store($this->poster, 'posters');
+                $fields['poster_path'] = PublicImage::store($this->poster, 'posters', photo: true);
             }
 
             $event->fill($fields)->save();

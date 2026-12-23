@@ -22,6 +22,6 @@ class EventPage extends Component
             'total' => $this->event->slots()->count(),
             'collected' => $this->event->collected(),
             'target' => $this->event->target(),
-        ])->title($this->event->title);
+        ])->title($this->event->title)->layoutData(['share' => $this->event->shareMeta()]);
     }
 }

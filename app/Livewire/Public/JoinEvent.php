@@ -200,6 +200,6 @@ class JoinEvent extends Component
             'picked' => $picked = $this->pickedSlots(),
             'quote' => $this->event->quote($picked),
             'paymentMethods' => $this->event->community->paymentMethods,
-        ])->title('Bergabung · '.$this->event->title);
+        ])->title('Bergabung · '.$this->event->title)->layoutData(['share' => $this->event->shareMeta()]);
     }
 }

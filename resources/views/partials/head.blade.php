@@ -5,6 +5,7 @@
     {{ filled($title ?? null) ? $title.' - '.config('app.name', 'Laravel') : config('app.name', 'Laravel') }}
 </title>
 
+@include('partials.share-meta')
 <link rel="icon" href="/favicon.png" type="image/png">
 {{-- Admin + auth pages install as "SparingIn Admin"; player pages use layouts/public. --}}
 <link rel="apple-touch-icon" href="/apple-touch-icon-admin.png">

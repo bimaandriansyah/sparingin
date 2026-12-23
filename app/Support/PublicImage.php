@@ -12,14 +12,24 @@ use Illuminate\Support\Str;
  */
 class PublicImage
 {
-    public static function store(UploadedFile $file, string $dir): string
+    /** Longest side in px. Keeps pages light and link previews small enough for WhatsApp (max ±600 KB). */
+    private const MAX_SIDE = 1280;
+
+    /** @param  bool  $photo  always save as JPEG (posters: no transparency needed, PNG would be too heavy) */
+    public static function store(UploadedFile $file, string $dir, bool $photo = false): string
     {
         $image = @imagecreatefromstring((string) file_get_contents($file->getRealPath()));
         if ($image === false) {
             return $file->store($dir, 'public'); // not decodable by GD; validation already ensured it's an image
         }
 
-        $png = $file->getMimeType() === 'image/png'; // keep PNG for transparency (logos)
+        $scale = self::MAX_SIDE / max(imagesx($image), imagesy($image));
+        if ($scale < 1) {
+            imagealphablending($image, false);
+            $image = imagescale($image, max(1, (int) round(imagesx($image) * $scale)), max(1, (int) round(imagesy($image) * $scale)));
+        }
+
+        $png = ! $photo && $file->getMimeType() === 'image/png'; // keep PNG for transparency (logos)
         $path = $dir.'/'.Str::random(40).($png ? '.png' : '.jpg');
 
         ob_start();
@@ -27,7 +37,11 @@ class PublicImage
             imagesavealpha($image, true);
             imagepng($image, null, 6);
         } else {
-            imagejpeg($image, null, 85);
+            // Flatten on white, otherwise transparent areas turn black
+            $flat = imagecreatetruecolor(imagesx($image), imagesy($image));
+            imagefill($flat, 0, 0, imagecolorallocate($flat, 255, 255, 255));
+            imagecopy($flat, $image, 0, 0, 0, 0, imagesx($image), imagesy($image));
+            imagejpeg($flat, null, 82);
         }
         \Illuminate\Support\Facades\Storage::disk('public')->put($path, ob_get_clean());
         imagedestroy($image);

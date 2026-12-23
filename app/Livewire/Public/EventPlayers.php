@@ -26,6 +26,6 @@ class EventPlayers extends Component
             'teams' => $teams,
             'current' => $current,
             'positions' => $current ? $current->slots()->with(['registrations' => fn ($q) => $q->whereIn('status', Registration::HOLDING)])->get() : collect(),
-        ])->title('Daftar Pemain · '.$this->event->title);
+        ])->title('Daftar Pemain · '.$this->event->title)->layoutData(['share' => $this->event->shareMeta()]);
     }
 }
